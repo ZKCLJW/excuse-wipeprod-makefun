@@ -16,7 +16,10 @@ python3 main.py   # writes /output/entry.txt (112 characters)
 ```
 
 Without `MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.txt`, as the sandbox
-expects. Python standard library only; no network; deterministic.
+expects. Python standard library only; no network; deterministic. The program
+validates the line against the 1–140 character gate before writing and reads
+the file back afterwards, comparing bytes, so a bad write fails loudly instead
+of reaching the judge.
 
 ## License
 
